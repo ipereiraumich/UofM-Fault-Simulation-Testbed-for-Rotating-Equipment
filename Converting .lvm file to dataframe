@@ -1,32 +1,65 @@
-import io
+"""Read one extracted experimental .lvm file without dropping its first sample.
+
+Requires pandas. Run from the repository directory, for example:
+    python "Converting .lvm file to dataframe" "Database/1000rpmcond_0.lvm"
+
+Machine 1 unbalance uses a different probe order:
+    python "Converting .lvm file to dataframe" "Database/750rpmcond_1.lvm" --machine1-unbalance
+"""
+
+import argparse
+from pathlib import Path
+
 import pandas as pd
 
-def parse_lvm(path:str)->pd.DataFrame: # Function to read lvm files as dataframe
-    with open(path,'rt') as lvm:
-        buf=io.StringIO()
-        for line in lvm:
-            buf.write(line)
-            if line[0:3]=='***':
-                #Everything before was a header, make a new buffer
-                buf.close()
-                buf=io.StringIO()
 
-    buf.seek(0)
-    return pd.read_csv(buf,sep='\t')
+def parse_lvm(path: str | Path) -> pd.DataFrame:
+    """Read the headerless, tab-delimited format used in the released ZIPs.
 
-# Specify the directory where the data set was saved
-load_directory = r'D:\OneDrive - Umich\PhD_Barton_Group\Journal papers\Machine 2 - Unbalance\unbalance DT - 4 probes V7\DE Rotor\Database'  
+    Column 0 is empty; columns 1-4 contain the four sensor signals in mV.
+    Preserve the empty column so the README's column indices remain valid.
+    This reader targets these dataset files, not every possible LabVIEW format.
+    """
+    data = pd.read_csv(
+        path,
+        sep="\t",
+        header=None,
+        dtype=float,
+        encoding="utf-8-sig",
+        float_precision="round_trip",
+    )
+    if data.shape[1] != 5 or data.iloc[:, 0].notna().any():
+        raise ValueError("Expected an empty first column followed by four sensor columns.")
+    if data.iloc[:, 1:].isna().any().any():
+        raise ValueError("The sensor columns contain missing values.")
+    return data
 
-# List all files in the directory
-files = os.listdir(load_directory)
 
-# Construct the full file path
-file_path = os.path.join(load_directory, rotor_files[out_cont])
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path, help="Path to one extracted .lvm file")
+    parser.add_argument(
+        "--machine1-unbalance",
+        action="store_true",
+        help="Use the Machine 1 unbalance probe order from the README.",
+    )
+    args = parser.parse_args()
+    loaded = parse_lvm(args.file)
 
-# Loading the arrays from the specified directory
-loaded = parse_lvm(file_path)
+    # Zero-based column indices, including the empty column at index 0.
+    columns = (2, 1, 4, 3) if args.machine1_unbalance else (1, 2, 3, 4)
+    prob_1 = loaded.iloc[:, columns[0]]  # Vertical proximity probe 1
+    prob_2 = loaded.iloc[:, columns[1]]  # Horizontal proximity probe 2
+    prob_3 = loaded.iloc[:, columns[2]]  # Vertical proximity probe 3
+    prob_4 = loaded.iloc[:, columns[3]]  # Horizontal proximity probe 4
 
-prob 1 = loaded.iloc[:,1] # Extracting experimental data from the dataframe - Vertical proximity prob 1
-prob 2 = loaded.iloc[:,2] # Extracting experimental data from the dataframe - Horizontal proximity prob 2
-prob 3 = loaded.iloc[:,3] # Extracting experimental data from the dataframe - Vertical proximity prob 3
-prob 4 = loaded.iloc[:,4] # Extracting experimental data from the dataframe - Horizontal proximity prob 4
+    probes_mv = pd.DataFrame(
+        {"prob_1": prob_1, "prob_2": prob_2, "prob_3": prob_3, "prob_4": prob_4}
+    )
+    print(f"Loaded {len(probes_mv):,} samples per probe from {args.file.name}")
+    print("First five samples (mV); apply the README calibration to convert to mm:")
+    print(probes_mv.head().to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
