@@ -23,28 +23,28 @@ All the data sets are in a .lvm format. The way the data is saved on the .lvm fi
 
 **OBS 2:** The file  [Converting .lvm file to dataframe](https://github.com/ipereiraumich/UofM-Fault-Simulation-Testbed-for-Rotating-Equipment/blob/main/Converting%20.lvm%20file%20to%20dataframe) shows how to extract data from a .lvm file to a Pandas dataframe.
 
-### Machine 1 -  Unbalance - Rotating speed: **750 rpm** - Data set can be downloaded [here](https://drive.google.com/file/d/1vVSYf-dHQLKWGUPkY29e4sbTj_WS__0V/view?usp=drivesdk).
+### Machine 1 -  Unbalance - Rotating speed: **750 rpm** - Data set can be downloaded [here](https://drive.google.com/uc?export=download&id=1vVSYf-dHQLKWGUPkY29e4sbTj_WS__0V).
 
 * prob 1 = **data[:,2]** # Extracting experimental data from the dataframe - Vertical proximity prob 1
 * prob 2 = **data[:,1]** # Extracting experimental data from the dataframe - Horizontal proximity prob 2
 * prob 3 = **data[:,4]** # Extracting experimental data from the dataframe - Vertical proximity prob 3
 * prob 4 = **data[:,3]** # Extracting experimental data from the dataframe - Horizontal proximity prob 4
 
-### Machine 1 -  Mechanical Looseness - Rotating speed: **750 rpm** - Data set can be downloaded [here](https://drive.google.com/file/d/1LZe58k1kQBkhpe35ku3oeXmuvmbJMdF6/view?usp=drivesdk).
+### Machine 1 -  Mechanical Looseness - Rotating speed: **750 rpm** - Data set can be downloaded [here](https://drive.google.com/uc?export=download&id=1LZe58k1kQBkhpe35ku3oeXmuvmbJMdF6).
 
 * prob 1 = data[:,1] # Vertical proximity sensor 1
 * prob 2 = data[:,2] # Horizontal proximity sensor 2
 * prob 3 = data[:,3] # Vertical proximity sensor 3
 * prob 4 = data[:,4] # Horizontal proximity sensor 4
 
-### Machine 2 -  Unbalance - Rotating speed: **1000 rpm** - Data set can be downloaded [here](https://drive.google.com/file/d/1C1k2esdPfYejSrgyzGE1hPfQ3cbJyKfz/view?usp=drivesdk).
+### Machine 2 -  Unbalance - Rotating speed: **1000 rpm** - Data set can be downloaded [here](https://drive.google.com/uc?export=download&id=1C1k2esdPfYejSrgyzGE1hPfQ3cbJyKfz).
 
 * prob 1 = data[:,1] # Vertical proximity sensor 1
 * prob 2 = data[:,2] # Horizontal proximity sensor 2
 * prob 3 = data[:,3] # Vertical proximity sensor 3
 * prob 4 = data[:,4] # Horizontal proximity sensor 4
 
-### Machine 2 -  Mechanical Looseness - Rotating speed: **1000 rpm** - Data set can be downloaded [here](https://drive.google.com/file/d/116R3rsfCEY-nhwXUWpiZvetjQcHZoAiP/view?usp=drivesdk).
+### Machine 2 -  Mechanical Looseness - Rotating speed: **1000 rpm** - Data set can be downloaded [here](https://drive.google.com/uc?export=download&id=116R3rsfCEY-nhwXUWpiZvetjQcHZoAiP).
 
 * prob 1 = data[:,1] # Vertical proximity sensor 1
 * prob 2 = data[:,2] # Horizontal proximity sensor 2
