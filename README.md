@@ -4,8 +4,6 @@ If you use this repository or its experimental datasets, please cite the associa
 
 Iago Alves Pereira, Vergilio Torezan Silingardi Del Claro, Dawn M. Tilbury, and Kira Barton (2026). [A Reusable and Maintainable Digital Twin Framework for State Estimation Using Physics-Based Models of Mechanical Systems: Predictive Maintenance Case Studies](https://www.sciencedirect.com/science/article/pii/S0166361526001077#sec6). *Computers in Industry*, **181**, 104540. [doi:10.1016/j.compind.2026.104540](https://doi.org/10.1016/j.compind.2026.104540).
 
-The experimental datasets associated with the paper are available in [this repository](https://github.com/ipereiraumich/UofM-Fault-Simulation-Testbed-for-Rotating-Equipment).
-
 # Project description
 The UofM-Fault-Simulation-Testbed-for-Rotating-Equipment consists of a platform capable of testing mechanical faults in rotating machines in different degrees of severity. The goal of this testbed is to induce faults on the rotating machine demonstrating how the severity of the mechanical failure affects the machine's behavior, simulating a degradation condition in a controlled manner. Some of the faults that can be simulated on the testbed are: unbalance, mechanical looseness at one bearing, mixed misalignment (parallel misalignment and angular misalignment), cracked shafts, and general ball-bearing faults. The fault simulator testbed is presented in [image 1](https://drive.google.com/file/d/1zxodo8c8j94KdfWyxzsHWRNNT9ywAchl/view?usp=drivesdk).
 
