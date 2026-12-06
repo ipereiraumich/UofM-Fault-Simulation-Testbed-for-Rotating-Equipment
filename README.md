@@ -1,10 +1,26 @@
 # Project description
 The UofM-Fault-Simulation-Testbed-for-Rotating-Equipment consists of a platform capable of testing mechanical faults in rotating machines in different degrees of severity. The goal of this testbed is to induce faults on the rotating machine demonstrating how the severity of the mechanical failure affects the machine's behavior, simulating a degradation condition in a controlled manner. Some of the faults that can be simulated on the testbed are: unbalance, mechanical looseness at one bearing, mixed misalignment (parallel misalignment and angular misalignment), cracked shafts, and general ball-bearing faults. The fault simulator testbed is presented in [image 1](https://drive.google.com/file/d/1zxodo8c8j94KdfWyxzsHWRNNT9ywAchl/view?usp=drivesdk).
 
+![Fault simulation testbed showing the four proximity probe locations](assets/images/testbed.webp)
+
+*Figure 1. Fault simulation testbed and probe locations. [Full-resolution original](https://drive.google.com/file/d/1zxodo8c8j94KdfWyxzsHWRNNT9ywAchl/view?usp=drivesdk).*
+
 ## Database description
 Although multiple faults can be simultaneously induced on the testbed, the database is composed of data sets with vibration signals of two distinct rotating machines ([image 2](https://drive.google.com/file/d/1NlPk2zT7DtFcQ8HruDzAr3CB-8JsyN0L/view?usp=drivesdk)) operating in several degradation conditions of unbalance and mechanical looseness. The rotating machines selected for this database are significantly different, as depicted in [image 2](https://drive.google.com/file/d/1NlPk2zT7DtFcQ8HruDzAr3CB-8JsyN0L/view?usp=drivesdk). Machine 1 has a 10 $mm$ diameter shaft 960 $mm$ long and two aluminum disks of approximately 3.4 $kg$, width of 18 $mm$, and outer diameter of 150 $mm$  attached to the machine shaft to increase system's inertia. On the other hand, machine 2 is composed of a 10 $mm$ diameter shaft 660 $mm$ long with one disk attached to the shaft. When both machines are compared, it can be concluded that machine 1 presents higher inertia and lower stiffness when compared to machine 2, leading to significantly different dynamic behavior, which is depicted in [image 3](https://drive.google.com/file/d/16kfsGYzHw9nsGDLdCyYJeIawLVIV8iyj/view?usp=drivesdk).
 
+![Machine 1 with two disks and Machine 2 with one disk, showing bearing locations](assets/images/machines-1-and-2.webp)
+
+*Figure 2. Machine 1 and Machine 2 configurations. [Full-resolution original](https://drive.google.com/file/d/1NlPk2zT7DtFcQ8HruDzAr3CB-8JsyN0L/view?usp=drivesdk).*
+
+![Free-vibration spectra of Machines 1 and 2 after impact](assets/images/free-vibration.webp)
+
+*Figure 3. Free-vibration response of the two machines after impact. [Full-resolution original](https://drive.google.com/file/d/16kfsGYzHw9nsGDLdCyYJeIawLVIV8iyj/view?usp=drivesdk).*
+
 To build the database, the vibration of both machines is collected when the systems experience different unbalance or mechanical looseness levels. All data sets are composed of 4 time-series displacement signals (one from each inductive sensor) of at least 30 $s$ duration recorded at a sample-frequency of 10 $kHz$. The testbed presents two IF6030 inductive analog sensors near each bearing, accurately measuring mechanical vibration in vertical and horizontal directions using National Instrument LabView and a myRIO-1900. Each data set experimentally demonstrates the machine behavior for a unique severity of one mechanical fault, originating one distinct operating condition per data set, as shown in [image 4](https://drive.google.com/file/d/1Ni4MvdWRy-HT1nbFeluoiXMe-i8WEkSA/view?usp=drivesdk). The rule of thumb is that the higher the operating condition number, the higher the severity of the fault.
+
+![Dataset organization and vibration RMS across operating conditions](assets/images/dataset-representation.webp)
+
+*Figure 4. Dataset organization and vibration RMS across operating conditions. [Full-resolution original](https://drive.google.com/file/d/1Ni4MvdWRy-HT1nbFeluoiXMe-i8WEkSA/view?usp=drivesdk).*
 
 The signals are in mV and need to be converted to mm using the sensor and data acquisition system sensitivity. 
    
